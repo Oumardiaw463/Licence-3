@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TP2 Exercice 2</title>
+</head>
+<body>
+
+<h2>Etudiant JSON</h2>
+
+<button onclick="afficherEtu()">Afficher étudiant</button>
+<button onclick="chercherNote()">Chercher note</button>
+<button onclick="supprimerNote()">Supprimer matière</button>
+
+<script>
+
+// a. objet JSON
+let etudiant = {
+    nom: "Nguer",
+    prenom: "Dame",
+    notes:{
+        algo:10,
+        html:15,
+        php:17,
+        mysql:16,
+        anglais:12
+    }
+};
+
+// b. fonction afficher
+function afficherEtu(){
+
+    let txt = etudiant.prenom + " " + etudiant.nom + " : ";
+
+    for(let matiere in etudiant.notes){
+        txt += matiere + " : " + etudiant.notes[matiere] + " , ";
+    }
+
+    alert(txt);
+}
+
+// c. chercher note
+function chercherNote(){
+
+    let note = prompt("Entrer la note à chercher");
+
+    for(let matiere in etudiant.notes){
+
+        if(etudiant.notes[matiere] == note){
+            alert("Matière trouvée : " + matiere);
+        }
+
+    }
+}
+
+// d. supprimer matière
+function supprimerNote(){
+
+    let matiere = prompt("Entrer la matière à supprimer");
+
+    delete etudiant.notes[matiere];
+
+    afficherEtu();
+}
+
+</script>
+
+</body>
+</html>

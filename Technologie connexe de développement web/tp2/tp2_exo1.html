@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TP2 Exercice 1</title>
+</head>
+<body>
+
+<h2>Exercice 1 JSON</h2>
+
+<script>
+
+// a. Déclarer objet JSON
+let personne = {
+    nom: "Diaw",
+    prenom: "Oumar",
+    age: 23
+};
+
+// b. Affichage avec notation point
+document.write("Nom : " + personne.nom + "<br>");
+document.write("Prénom : " + personne.prenom + "<br>");
+document.write("Age : " + personne.age + "<br><br>");
+
+// c. Affichage avec notation crochet
+document.write(personne["nom"] + "<br>");
+document.write(personne["prenom"] + "<br>");
+document.write(personne["age"] + "<br><br>");
+
+// d. Modifier prénom avec prompt
+personne.prenom = window.prompt("Entrer un nouveau prénom :");
+
+// afficher nouveau prénom
+document.write("Nouveau prénom : " + personne.prenom + "<br><br>");
+
+// e. Afficher les propriétés
+document.write("Les propriétés : <br>");
+for(let prop in personne){
+    document.write(prop + "<br>");
+}
+
+document.write("<br>");
+
+// f. Afficher les valeurs
+document.write("Les valeurs : <br>");
+for(let prop in personne){
+    document.write(personne[prop] + "<br>");
+}
+
+</script>
+
+</body>
+</html>

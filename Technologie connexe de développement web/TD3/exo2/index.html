@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sen Money</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <!-- page de connexion -->
+  <div id="page-login" class="page active">
+    <div class="container">
+      <div class="header">
+       
+        <h1>Sen Money</h1>
+        <p class="tagline">Transfert d'argent mobile</p>
+      </div>
+
+      <div class="form-group">
+        <label for="select-numero">Numéro de téléphone</label>
+        <select id="select-numero">
+          <option value="">-- Choisir un numéro --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="input-code">Code de sécurité</label>
+        <input type="password" id="input-code" placeholder="Entrez votre code" maxlength="4" />
+      </div>
+
+      <button class="btn-primary" onclick="seConnecter()">Se connecter</button>
+      <p id="msg-login" class="msg-error"></p>
+    </div>
+  </div>
+
+ <!-- menu principale -->
+  <div id="page-menu" class="page">
+    <div class="container">
+      <div class="header">
+        
+        <h2 id="menu-numero"></h2>
+        <p id="menu-solde" class="solde-display"></p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" onclick="afficherPageTransfert()">
+          <span class="icon">📤</span>
+          <span>Transfert</span>
+        </button>
+        <button class="menu-card" onclick="afficherSolde()">
+          <span class="icon">💰</span>
+          <span>Mon Solde</span>
+        </button>
+        <button class="menu-card" onclick="afficherHistorique()">
+          <span class="icon">📋</span>
+          <span>Historique</span>
+        </button>
+        <button class="menu-card" onclick="seDeconnecter()">
+          <span class="icon">🚪</span>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+<!-- page de transfert -->
+  <div id="page-transfert" class="page">
+    <div class="container">
+      <button class="btn-back" onclick="afficherMenu()">← Retour</button>
+      <h2 class="page-title">📤 Transfert d'argent</h2>
+
+      <div class="form-group">
+        <label for="dest-numero">Numéro destinataire</label>
+        <select id="dest-numero">
+          <option value="">-- Choisir le destinataire --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="montant-transfert">Montant (FCFA)</label>
+        <input type="number" id="montant-transfert" placeholder="Ex : 5000" min="1" />
+      </div>
+
+      <button class="btn-primary" onclick="effectuerTransfert()">Envoyer</button>
+      <p id="msg-transfert" class="msg-error"></p>
+    </div>
+  </div>
+
+ <!-- historique des transactions -->
+  <div id="page-historique" class="page">
+    <div class="container large">
+      <button class="btn-back" onclick="afficherMenu()">← Retour</button>
+      <h2 class="page-title">📋 Historique des transactions</h2>
+      <div id="liste-transactions"></div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

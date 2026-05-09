@@ -1,0 +1,243 @@
+/* ============================================================
+   EXERCICE 2 – STYLE CSS  Sen Money
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --orange:      #FF6B2B;
+  --orange-dark: #D94F14;
+  --jaune:       #FFAA00;
+  --bg:          #0D0D0D;
+  --card:        #181818;
+  --card2:       #222222;
+  --texte:       #F0F0F0;
+  --gris:        #777;
+  --vert:        #22C55E;
+  --rouge:       #EF4444;
+  --radius:      16px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--texte);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    radial-gradient(ellipse 55% 35% at 15% 5%,  rgba(255,107,43,.12) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 35% at 85% 90%, rgba(255,170,0,.08) 0%, transparent 55%);
+}
+
+/* ---- Gestion des pages ---- */
+.page { display: none; width: 100%; justify-content: center; }
+.page.active { display: flex; }
+
+/* ---- Carte ---- */
+.container {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 28px;
+  padding: 44px 36px 36px;
+  width: 380px;
+  animation: fadeUp .4s ease both;
+}
+.container.large { width: 480px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Header ---- */
+.header { text-align: center; margin-bottom: 32px; }
+
+.logo {
+  font-size: 2.8rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+h1, h2 { font-weight: 800; letter-spacing: -0.5px; }
+h1 { font-size: 2rem; color: #fff; }
+h2 { font-size: 1.3rem; color: #fff; }
+
+.tagline {
+  font-size: .8rem;
+  color: var(--gris);
+  margin-top: 4px;
+}
+
+.solde-display {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--orange);
+  margin-top: 6px;
+}
+
+/* ---- Formulaire ---- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--gris);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+select, input {
+  background: var(--card2);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  color: var(--texte);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .95rem;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color .2s;
+  width: 100%;
+  appearance: none;
+}
+
+select:focus, input:focus {
+  border-color: var(--orange);
+}
+
+/* ---- Bouton principal ---- */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  padding: 15px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 8px 20px rgba(255,107,43,.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255,107,43,.45);
+}
+.btn-primary:active { transform: translateY(1px); }
+
+/* ---- Bouton retour ---- */
+.btn-back {
+  background: none;
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--gris);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .85rem;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 22px;
+  transition: color .15s, border-color .15s;
+}
+.btn-back:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+
+/* ---- Titre de page ---- */
+.page-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+/* ---- Grille du menu ---- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.menu-card {
+  background: var(--card2);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--radius);
+  color: var(--texte);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .88rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  cursor: pointer;
+  transition: background .15s, transform .15s, border-color .15s;
+}
+
+.menu-card:hover {
+  background: #2a2a2a;
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.menu-card .icon { font-size: 1.8rem; }
+
+/* ---- Messages ---- */
+.msg-error   { margin-top: 12px; font-size: .82rem; color: var(--rouge); min-height: 18px; }
+.msg-success { margin-top: 12px; font-size: .82rem; color: var(--vert);  min-height: 18px; }
+
+/* ---- Cartes de transaction ---- */
+.transaction-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card2);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  border-left: 4px solid transparent;
+  animation: fadeUp .3s ease both;
+}
+
+.transaction-card.credit { border-left-color: var(--vert); }
+.transaction-card.debit  { border-left-color: var(--rouge); }
+
+.t-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.t-icon { font-size: 1.5rem; }
+
+.t-nom  { font-size: .88rem; font-weight: 600; color: #fff; }
+.t-date { font-size: .75rem; color: var(--gris); margin-top: 2px; }
+
+.t-montant {
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.credit .t-montant { color: var(--vert); }
+.debit  .t-montant { color: var(--rouge); }
+
+.vide {
+  text-align: center;
+  color: var(--gris);
+  padding: 32px 0;
+  font-size: .9rem;
+}

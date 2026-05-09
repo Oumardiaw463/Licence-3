@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TP2 Exercice 3</title>
+</head>
+<body>
+
+<button onclick="afficherEtu()">Afficher étudiant</button>
+<button onclick="moyenneNote()">Moyenne</button>
+<button onclick="supprimerNote()">Supprimer note</button>
+
+<script>
+
+// a. JSON avec tableau
+let etudiant = {
+    nom:"Nguer",
+    prenom:"Dame",
+    notes:[10,15,17,16,12]
+};
+
+// b. afficher étudiant
+function afficherEtu(){
+
+    let txt = etudiant.prenom + " " + etudiant.nom + " : ";
+
+    for(let i=0;i<etudiant.notes.length;i++){
+        txt += etudiant.notes[i] + " , ";
+    }
+
+    alert(txt);
+}
+
+// c. calcul moyenne
+function moyenneNote(){
+
+    let somme = 0;
+
+    for(let i=0;i<etudiant.notes.length;i++){
+        somme += etudiant.notes[i];
+    }
+
+    let moyenne = somme / etudiant.notes.length;
+
+    alert("Moyenne : " + moyenne);
+}
+
+// d. supprimer note
+function supprimerNote(){
+
+    let note = prompt("Entrer la note à supprimer");
+
+    etudiant.notes = etudiant.notes.filter(n => n != note);
+
+    afficherEtu();
+}
+
+</script>
+
+</body>
+</html>
